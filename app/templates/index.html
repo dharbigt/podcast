@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 40px 20px; background: #f5f5f5; }
+        .page-container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 50px; }
+        .header h1 { font-size: 3em; margin: 10px 0; color: #333; }
+        .header p { color: #666; font-size: 1.1em; }
+        
+        .podcasts-section { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .podcasts-section h2 { margin-top: 0; color: #333; }
+        
+        .podcast-list { list-style: none; padding: 0; margin: 0; }
+        .podcast-item { padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .podcast-item:last-child { border-bottom: none; }
+        
+        .podcast-info h3 { margin: 0 0 5px 0; color: #333; }
+        .podcast-info p { margin: 0; color: #666; font-size: 0.95em; }
+        
+        .podcast-actions { display: flex; gap: 10px; }
+        .rss-link { display: inline-block; padding: 8px 16px; background: #ff6600; color: white; text-decoration: none; border-radius: 4px; font-size: 0.9em; }
+        .rss-link:hover { background: #e55a00; }
+        
+        .empty-state { text-align: center; padding: 40px; color: #999; }
+        .page-footer { text-align: center; margin-top: 40px; }
+        .page-footer a { color: #ccc; font-size: 0.75em; text-decoration: none; }
+        .page-footer a:hover { color: #999; }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <h1>{{ app_name }}🎙️</h1>
+        </div>
+        
+        {% if channels %}
+        <div class="podcasts-section">
+            <h2>Podcasts</h2>
+            <ul class="podcast-list">
+                {% for channel in channels %}
+                <li class="podcast-item">
+                    <div class="podcast-info">
+                        <h3>{{ channel.title }}</h3>
+                    </div>
+                    <div class="podcast-actions">
+                        <a href="{{ url_for('main.channel_rss', channel_id=channel.podcast_channel) }}" class="rss-link">RSS</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <div class="podcasts-section">
+            <div class="empty-state">
+                <p>No podcasts available yet.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="page-footer">
+        <a href="{{ url_for('main.login_google') }}">admin</a>
+    </div>
+</body>
+</html>
